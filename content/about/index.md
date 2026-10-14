@@ -7,7 +7,7 @@ layout= "about"
   <img src="/images/treephoto.JPG" alt="Me with a big tree on Big Sur." style="width: 100%;">
 </figure>
 </div>
-I am an evolutionary biologist interested in the causes and consequences of cooperation and conflict in and amongst social groups. I enjoy combining theory and empirical work to understand how and why social interactions – and particularly public goods behaviours – come about and how mechanisms might broadly apply to very different social systems.
+Hello! I'm Becky, I am an evolutionary biologist interested in the causes and consequences of cooperation and conflict in and amongst social groups. I enjoy combining theory and empirical work to understand how and why social interactions – and particularly public goods behaviours – come about and how mechanisms might broadly apply to very different social systems.
 
 ### Social Links
 
