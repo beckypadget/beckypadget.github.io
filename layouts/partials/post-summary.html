@@ -1,0 +1,4 @@
+{{/* Returns the opening text of a post as plain text, skipping figures
+     (and their captions) and headings. Callers truncate it. */}}
+{{ $text := .Content | replaceRE `(?s)<figure.*?</figure>` "" | replaceRE `(?s)<h[1-6].*?</h[1-6]>` "" }}
+{{ return ($text | plainify | htmlUnescape) }}

@@ -6,10 +6,17 @@
     <img src="{{ $heroResize.RelPermalink }}" alt="" class="hero-image">
 </section>
 
-{{ with site.Params.intro }}
+{{/* Preview of the About page: its own opening text up to the first full
+     stop, followed by an ellipsis. */}}
+{{ with site.GetPage "/about" }}
+{{ $html := .Content | replaceRE `(?s)<figure.*?</figure>` "" }}
+{{ $lead := index (split $html "<h") 0 | plainify | htmlUnescape | strings.TrimSpace }}
+{{ if $lead }}
 <section class="intro">
-    <p>{{ . }} <a href="{{ "about/" | relURL }}">More about me &rarr;</a></p>
+    <p>{{ index (split $lead ". ") 0 | strings.TrimRight "." }}…</p>
+    <a class="intro-more" href="{{ .RelPermalink }}">{{ index site.Data.l10n "about" }} &rarr;</a>
 </section>
+{{ end }}
 {{ end }}
 
 <section class="posts" id="posts">
@@ -19,20 +26,13 @@
     <div class="post-cards">
         {{ $posts_pages := where site.RegularPages "Type" "posts" }}
         {{ range first 3 $posts_pages }}
-        {{ $img := .Params.cover | default "" }}
-        {{ if not $img }}
-            {{ range first 1 (findRE `<img[^>]+src="[^"]+"` .Content) }}
-                {{ $src := replaceRE `.*src="([^"]+)".*` "$1" . }}
-                {{ if fileExists (printf "static%s" $src) }}{{ $img = $src }}{{ end }}
-            {{ end }}
-        {{ end }}
-        {{ $text := .Content | replaceRE `(?s)<figure.*?</figure>` "" | replaceRE `(?s)<h[1-6].*?</h[1-6]>` "" }}
+        {{ $img := partial "post-thumb.html" . }}
         <a class="post-card{{ if not $img }} post-card--noimg{{ end }}" href="{{ .RelPermalink }}">
             {{ with $img }}<div class="post-card-img"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
             <div class="post-card-body">
                 <div class="post-card-date">{{ .Date.Format "January 2006" }}</div>
                 <h3 class="post-card-title">{{ .Title }}</h3>
-                <p class="post-card-summary">{{ $text | plainify | htmlUnescape | truncate 170 "…" }}</p>
+                <p class="post-card-summary">{{ partial "post-summary.html" . | truncate 170 "…" }}</p>
             </div>
         </a>
         {{ end }}

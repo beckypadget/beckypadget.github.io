@@ -1,0 +1,11 @@
+{{/* Returns the picture to show for a post in lists: the `thumbnail` (or `cover`)
+     set in the post's front matter, otherwise the first image in the post that
+     exists under static/. Returns "" when there is none. */}}
+{{ $img := .Params.thumbnail | default .Params.cover | default "" }}
+{{ if not $img }}
+  {{ range first 1 (findRE `<img[^>]+src="[^"]+"` .Content) }}
+    {{ $src := replaceRE `.*src="([^"]+)".*` "$1" . }}
+    {{ if fileExists (printf "static%s" $src) }}{{ $img = $src }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $img }}
