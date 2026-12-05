@@ -59,6 +59,7 @@
                 <div class="works-title-content">
                     {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ $title }}</a>{{ else }}<span>{{ $title }}</span>{{ end }}
                 </div>
+                {{ with .journal }}<div class="works-title-journal">{{ . }}</div>{{ end }}
                 <div class="works-title-desc">{{ .desc }}</div>
             </div>
         </div>

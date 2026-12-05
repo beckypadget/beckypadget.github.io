@@ -335,6 +335,26 @@ html:root {
             }
         }
 
+        // Arrow after linked titles to show they open an external site
+        &-content > a::after {
+            content: "\2197";
+            display: inline-block;
+            margin-left: 0.3em;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        // Journal a paper was published in
+        &-journal {
+            font-size: 0.85rem;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--color-accent);
+        }
+
         &-desc {
             margin: 0.2rem 0 0 0;
             font-size: 0.9rem;
