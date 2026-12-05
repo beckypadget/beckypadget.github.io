@@ -4,9 +4,6 @@
     {{ $hero := resources.GetMatch "/assets/imgs/hero.*" }}
     {{ $heroResize := $hero.Resize "1400x webp" }}
     <img src="{{ $heroResize.RelPermalink }}" alt="" class="hero-image">
-    <div class="hero-text">
-        {{ with site.Params.tagline }}<p class="hero-tagline">{{ . }}</p>{{ end }}
-    </div>
 </section>
 
 {{ with site.Params.intro }}
