@@ -54,13 +54,13 @@
         {{ $label := index $parts 0 }}
         {{ $title := delimit (after 1 $parts) ": " }}
         <div class="works-item">
-            <span class="works-label{{ if hasPrefix $label "Talk" }} works-label--talk{{ end }}">{{ $label }}</span>
+            <span class="works-label{{ if hasPrefix $label "Talk" }} works-label--talk{{ end }}">{{ index (split $label " ") 0 }}</span>
             <div class="works-title">
                 <div class="works-title-content">
                     {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ $title }}</a>{{ else }}<span>{{ $title }}</span>{{ end }}
                 </div>
                 {{ with .journal }}<div class="works-title-journal">{{ . }}</div>{{ end }}
-                <div class="works-title-desc">{{ .desc }}</div>
+                {{ with .desc }}<div class="works-title-desc">{{ . }}</div>{{ end }}
             </div>
         </div>
         {{ end }}
