@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - main
+  # Rebuild every Monday at 05:00 UTC so the publications page picks up
+  # new entries from the ORCID record without a push.
+  schedule:
+    - cron: "0 5 * * 1"
   workflow_dispatch:
 permissions:
   contents: read

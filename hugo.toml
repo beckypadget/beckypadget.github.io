@@ -5,6 +5,10 @@ theme = 'vortisil'
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
+  # Re-fetch remote data (the ORCID publications list) at most every 6 hours
+  [caches.getresource]
+    dir = ':cacheDir/:project'
+    maxAge = '6h'
 [params]
   customCss = ["css/custom-css.css"]
   title = "SociaNatura"
@@ -12,6 +16,8 @@ theme = 'vortisil'
   description = "Social behaviour research"
   profilePicture = "images/treephoto.jpg"
   favicon = "images/favicon.png"
+  orcid = "0000-0002-6607-6388"
+  scholar = "https://scholar.google.com/citations?user=iafR7jIAAAAJ&hl=en&oi=ao"
 
 [markup.goldmark.renderer]
     unsafe = true
@@ -29,6 +35,12 @@ theme = 'vortisil'
   identifier = "posts"
   weight = 200
   url = "/posts/"
+
+  [[menu.main]]
+  name = "Publications"
+  identifier = "publications"
+  weight = 250
+  url = "/publications/"
 
   [[menu.main]]
   name = "About"

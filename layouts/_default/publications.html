@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{/* Publications list, fetched from the public ORCID record (site.Params.orcid)
+     every time the site is built. Data sets are left out. If ORCID cannot be
+     reached, the build still succeeds and only the profile links are shown. */}}
+
+<h1>{{ .Title }}</h1>
+
+{{ .Content }}
+
+<p class="pubs-profiles">
+    {{ with site.Params.orcid }}<a href="https://orcid.org/{{ . }}" target="_blank" rel="noopener">ORCID</a>{{ end }}
+    {{ with site.Params.scholar }}<a href="{{ . }}" target="_blank" rel="noopener">Google Scholar</a>{{ end }}
+</p>
+
+{{ $groups := slice }}
+{{ with site.Params.orcid }}
+    {{ $url := printf "https://pub.orcid.org/v3.0/%s/works" . }}
+    {{ $opts := dict "headers" (dict "Accept" "application/json") }}
+    {{ with try (resources.GetRemote $url $opts) }}
+        {{ with .Err }}
+            {{ warnf "Publications: could not fetch ORCID record: %s" . }}
+        {{ else with .Value }}
+            {{ $groups = (.Content | transform.Unmarshal).group | default slice }}
+        {{ else }}
+            {{ warnf "Publications: ORCID returned nothing for %s" $url }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+<div class="works-list">
+    {{ range $groups }}
+    {{ $w := index (index . "work-summary") 0 }}
+    {{ if ne $w.type "data-set" }}
+        {{ $year := "" }}
+        {{ with index $w "publication-date" }}{{ with .year }}{{ $year = .value }}{{ end }}{{ end }}
+        {{ $journal := "" }}
+        {{ with index $w "journal-title" }}{{ $journal = .value }}{{ end }}
+        {{ $link := "" }}
+        {{ with $w.url }}{{ $link = .value }}{{ end }}
+        {{ with index $w "external-ids" }}
+            {{ range index . "external-id" }}
+                {{ if eq (index . "external-id-type") "doi" }}{{ $link = printf "https://doi.org/%s" (index . "external-id-value") }}{{ end }}
+            {{ end }}
+        {{ end }}
+        <div class="works-item">
+            <span class="works-label">{{ $year }}</span>
+            <div class="works-title">
+                <div class="works-title-content">
+                    {{ if $link }}<a href="{{ $link }}" target="_blank" rel="noopener">{{ $w.title.title.value }}</a>{{ else }}<span>{{ $w.title.title.value }}</span>{{ end }}
+                </div>
+                <div class="works-title-journal">{{ $journal | default ($w.type | humanize) }}</div>
+            </div>
+        </div>
+    {{ end }}
+    {{ end }}
+</div>
+
+{{ end }}
