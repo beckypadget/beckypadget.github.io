@@ -1,28 +1,43 @@
 {{ define "main" }}
 
 <section class="hero" id="hero">
-
     {{ $hero := resources.GetMatch "/assets/imgs/hero.*" }}
-    {{ $heroResize := $hero.Resize "800x webp"}}
-    <img src="{{ $heroResize.RelPermalink }}" alt="Hero Image" class="hero-image" loading="lazy">
-
+    {{ $heroResize := $hero.Resize "1400x webp" }}
+    <img src="{{ $heroResize.RelPermalink }}" alt="" class="hero-image">
+    <div class="hero-text">
+        {{ with site.Params.tagline }}<p class="hero-tagline">{{ . }}</p>{{ end }}
+    </div>
 </section>
+
+{{ with site.Params.intro }}
+<section class="intro">
+    <p>{{ . }} <a href="{{ "about/" | relURL }}">More about me &rarr;</a></p>
+</section>
+{{ end }}
 
 <section class="posts" id="posts">
 
-    <div class="section-title">{{ index $.Site.Data.l10n "posts" }}</div>
+    <div class="section-title">Latest writing</div>
 
-    <div class="posts-list">
+    <div class="post-cards">
         {{ $posts_pages := where site.RegularPages "Type" "posts" }}
         {{ range first 3 $posts_pages }}
-        <div class="posts-item">
-            <div class="posts-date">{{ .Date | dateFormat "2006-01-02" }}</div>
-            <div class="posts-title">
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                {{ $summary := .Content | plainify | truncate 120 "..." }}
-                <p>{{ $summary }}</p>
+        {{ $img := .Params.cover | default "" }}
+        {{ if not $img }}
+            {{ range first 1 (findRE `<img[^>]+src="[^"]+"` .Content) }}
+                {{ $src := replaceRE `.*src="([^"]+)".*` "$1" . }}
+                {{ if fileExists (printf "static%s" $src) }}{{ $img = $src }}{{ end }}
+            {{ end }}
+        {{ end }}
+        {{ $text := .Content | replaceRE `(?s)<figure.*?</figure>` "" | replaceRE `(?s)<h[1-6].*?</h[1-6]>` "" }}
+        <a class="post-card{{ if not $img }} post-card--noimg{{ end }}" href="{{ .RelPermalink }}">
+            {{ with $img }}<div class="post-card-img"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
+            <div class="post-card-body">
+                <div class="post-card-date">{{ .Date.Format "2 January 2006" }}</div>
+                <h3 class="post-card-title">{{ .Title }}</h3>
+                <p class="post-card-summary">{{ $text | plainify | htmlUnescape | truncate 170 "…" }}</p>
             </div>
-        </div>
+        </a>
         {{ end }}
     </div>
 
@@ -34,14 +49,20 @@
 
 <section class="works" id="works">
 
-    <div class="section-title">{{ index $.Site.Data.l10n "works" }}</div>
+    <div class="section-title">Papers &amp; talks</div>
 
     <div class="works-list">
         {{ range .Site.Data.works.works }}
+        {{ $parts := split .name ": " }}
+        {{ $label := index $parts 0 }}
+        {{ $title := delimit (after 1 $parts) ": " }}
         <div class="works-item">
+            <span class="works-label{{ if hasPrefix $label "Talk" }} works-label--talk{{ end }}">{{ $label }}</span>
             <div class="works-title">
-                <div class="works-title-content"><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></div>
-                <div class="works-title-desc" >{{ .desc }}</div>
+                <div class="works-title-content">
+                    {{ if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ $title }}</a>{{ else }}<span>{{ $title }}</span>{{ end }}
+                </div>
+                <div class="works-title-desc">{{ .desc }}</div>
             </div>
         </div>
         {{ end }}

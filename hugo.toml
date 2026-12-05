@@ -10,6 +10,8 @@ theme = 'vortisil'
   title = "SociaNatura"
   author = "Rebecca Padget"
   description = "Social behaviour research"
+  tagline = "Cooperation, conflict and the evolution of social behaviour"
+  intro = "I'm Becky, an evolutionary biologist. I combine theory and empirical work to understand how and why animals cooperate."
   profilePicture = "images/treephoto.jpg"
   favicon = "images/favicon.png"
 
