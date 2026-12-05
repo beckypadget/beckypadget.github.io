@@ -8,4 +8,10 @@
     {{ if fileExists (printf "static%s" $src) }}{{ $img = $src }}{{ end }}
   {{ end }}
 {{ end }}
+{{/* Use a card-sized copy when the picture is one Hugo can resize. */}}
+{{ with $img }}
+  {{ with resources.Get (strings.TrimPrefix "/" .) }}
+    {{ $img = (.Resize "900x webp").RelPermalink }}
+  {{ end }}
+{{ end }}
 {{ return $img }}

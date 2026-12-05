@@ -2,7 +2,14 @@
 date = '2023-03-21T14:44:29Z'
 draft = false
 title = 'Us, them and the others'
+thumbnail = '/images/olga-serjantu-xHuJOBtpdPI-unsplash.jpg'
 +++
+
+<figure>
+  <img src="/images/olga-serjantu-xHuJOBtpdPI-unsplash.jpg" alt="" style="width: 100%; height: 240px; object-fit: cover;">
+  <figcaption><em>Photo by Olga Serjantu on <a href="https://unsplash.com/photos/xHuJOBtpdPI?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></em></figcaption>
+</figure>
+
 # Nestmate recognition in basal termites
 
 In group-living animals, the recognition of group members often has important fitness consequences. This is particularly true for animals that perform cooperative or altruistic behaviour towards group members. This is why it is surprising that some termite species can be found in mixed groups comprising multiple colonies that have fused together to act as one large group.

@@ -2,7 +2,13 @@
 date = '2023-08-12T14:44:29Z'
 draft = false
 title = 'Group size and cooperation'
+thumbnail = '/images/further-group2.png'
 +++
+
+<figure>
+  <img src="/images/further-group2.png" alt="" style="width: 100%; height: 240px; object-fit: cover;">
+</figure>
+
 # Do animals in larger groups always cooperate less?
 
 The more people who observe an incident like a fire, the less likely it is that anyone will call for help. This is initially counter-intuitive: surely the more people see a problem, the more likely it is that someone will help? Except that sometimes, the more people that are present, the more everyone thinks “well someone else will do it, so I won’t” so each person becomes less likely to help. And this is something that we see in some scenarios in nature. When birds or antelope are in a larger group, they will spend less of their time looking for predators than they do when they are in smaller groups, even though if they look for predators, that is helpful to everyone (including the animal itself!). But when we investigated a similar phenomenon in a small tropical fish, we found something else.

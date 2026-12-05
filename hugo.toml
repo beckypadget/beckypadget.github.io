@@ -47,3 +47,14 @@ theme = 'vortisil'
   weight = 300
   identifier = "about"
   url = "/about/"
+
+# Make the pictures in static/images available to Hugo's image resizer, so
+# post cards can use small versions instead of the full-size originals.
+[module]
+  [[module.mounts]]
+  source = "assets"
+  target = "assets"
+
+  [[module.mounts]]
+  source = "static/images"
+  target = "assets/images"

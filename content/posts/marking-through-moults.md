@@ -2,7 +2,14 @@
 date = '2021-08-18T14:44:29Z'
 draft = false
 title = 'Marking through moults'
+thumbnail = '/images/melina-kjtIqoFvM4c-unsplash.jpg'
 +++
+
+<figure>
+  <img src="/images/melina-kjtIqoFvM4c-unsplash.jpg" alt="" style="width: 100%; height: 240px; object-fit: cover;">
+  <figcaption><em>Photo by Melina on <a href="https://unsplash.com/photos/kjtIqoFvM4c?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></em></figcaption>
+</figure>
+
 # A method for individually marking insects
 
 When conducting behavioural experiments, it can be useful to be able to identify individuals. One way to individually mark animals is to use ‘visible implant elastomer’, which is essentially a small plastic tattoo that sits below the surface of animals’ skin. It comes in different colours and can be applied in different formations to uniquely mark many animals.
