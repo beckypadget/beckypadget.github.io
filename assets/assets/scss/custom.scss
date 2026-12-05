@@ -355,6 +355,8 @@ html:root {
     }
 
     .posts-date {
+        flex: 0 0 7.5rem;
+        padding-right: 0.5rem;
         font-size: 0.82rem;
         font-weight: 600;
         font-variant-numeric: tabular-nums;

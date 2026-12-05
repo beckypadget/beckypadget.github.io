@@ -14,7 +14,7 @@
 
 <section class="posts" id="posts">
 
-    <div class="section-title">Latest writing</div>
+    <div class="section-title">Latest posts</div>
 
     <div class="post-cards">
         {{ $posts_pages := where site.RegularPages "Type" "posts" }}
@@ -30,7 +30,7 @@
         <a class="post-card{{ if not $img }} post-card--noimg{{ end }}" href="{{ .RelPermalink }}">
             {{ with $img }}<div class="post-card-img"><img src="{{ . }}" alt="" loading="lazy"></div>{{ end }}
             <div class="post-card-body">
-                <div class="post-card-date">{{ .Date.Format "2 January 2006" }}</div>
+                <div class="post-card-date">{{ .Date.Format "January 2006" }}</div>
                 <h3 class="post-card-title">{{ .Title }}</h3>
                 <p class="post-card-summary">{{ $text | plainify | htmlUnescape | truncate 170 "…" }}</p>
             </div>
@@ -39,7 +39,7 @@
     </div>
 
     <div class="posts-all">
-        <a href="{{ "posts/" | relURL }}">All posts ({{ len $posts_pages }}) &rarr;</a>
+        <a href="{{ "posts/" | relURL }}">All posts &rarr;</a>
     </div>
 
 </section>
