@@ -25,6 +25,12 @@ theme = 'vortisil'
   url = "/"
 
   [[menu.main]]
+  name = "Posts"
+  identifier = "posts"
+  weight = 200
+  url = "/posts/"
+
+  [[menu.main]]
   name = "About"
   weight = 300
   identifier = "about"
